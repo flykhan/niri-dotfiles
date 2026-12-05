@@ -1,0 +1,5 @@
+'prefer-dark'
+'adw-gtk3-dark'
+'Papirus-Dark'
+1.0
+'Montserrat 11'

@@ -1,0 +1,9 @@
+*.bak
+*.orig
+*.swp
+*~
+__pycache__/
+.DS_Store
+# 运行时/缓存，不入库
+files/.config/quickshell/
+files/.local/state/

@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Version=1.1
+Name=DeepSeek Harness
+Name[zh_CN]=DeepSeek Harness
+GenericName=AI Coding Agent
+GenericName[zh_CN]=AI 编程助手
+Comment=DeepSeek Harness desktop app (native window)
+Comment[zh_CN]=DeepSeek Harness 桌面应用（原生窗口）
+Exec=__HOME__/.local/bin/dsh-desktop --force-device-scale-factor=1.25 %U
+TryExec=__HOME__/.local/bin/dsh-desktop
+Icon=dsh-desktop
+Terminal=false
+Categories=Development;
+Keywords=dsh;deepseek;harness;agent;ai;coding;
+StartupNotify=true
+StartupWMClass=dsh-desktop
+Actions=new-session;
+
+[Desktop Action new-session]
+Name=New Session
+Name[zh_CN]=新会话
+Exec=__HOME__/.local/bin/dsh-desktop --force-device-scale-factor=1.25

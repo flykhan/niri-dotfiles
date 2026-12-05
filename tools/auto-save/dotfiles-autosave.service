@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily snapshot of niri/iNiR dotfiles into git
+Documentation=https://github.com/flykhan/niri-dotfiles
+
+[Service]
+Type=oneshot
+ExecStart=%h/Projects/dotfiles-niri/tools/save.sh "snapshot: 每日自动存档"

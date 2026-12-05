@@ -1,0 +1,178 @@
+# niri + iNiR 桌面说明（2026-12-05 交接）
+
+> 本机从「niri + waybar/mako」→「niri + Clavis(Qt/QML)」→ 现在用 **iNiR**（snowarch/iNiR 3.2.0，family = **iRiS**）。
+> 旧配置全部在 `~/backups/niri-full-backup-20261205-2251.tar.gz`（含 waybar / mako / fuzzel / kitty / quickshell(Clavis) / niri 旧 377 行 config.kdl）。
+
+---
+
+## 1. 现在是谁在画桌面
+
+| 组件 | 版本 / 路径 | 说明 |
+| --- | --- | --- |
+| niri | 26.04（Fedora 官方） | 合成器；配置见下节 |
+| iNiR | 3.2.0（`inir version`） | 桌面壳，命令行 `inir`（`~/.local/bin/inir`，**不在默认 PATH**，脚本里用 `export PATH="$HOME/.local/bin:$PATH"`） |
+| iNiR 运行时 | `/run/user/1000/inir/bin/inir-shell` | qs-rs（Rust 版 Quickshell，自带 Qt） |
+| 壁纸后端 | awww（`awww-daemon` 图层） | 分数缩放也能铺满，这是换 iNiR 的主要收益之一 |
+| 主题 | Catppuccin Mocha | `appearance.theme = "catppuccin-mocha"` |
+
+- 配置目录：`~/.config/inir/config.json`（≈91 KB 的 JSON，所有外观/行为都在这里，也可用设置界面改）
+- niri 配置被 iNiR 接管：`~/.config/niri/config.kdl`（入口）+ `~/.config/niri/config.d/{10-input-and-cursor,20-layout-and-overview,30-window-rules,40-environment,50-startup,60-animations,70-binds,80-layer-rules,90-user-extra}.kdl`
+  - **自己的改动只写 `90-user-extra.kdl`**，否则 `inir update` 会覆盖。
+
+## 2. 常用命令
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+export WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000   # 在 niri 会话外敲 inir 时必须
+
+inir start / stop          # 起停壳（stop 会把内存里的 panelFamily 写回 config.json）
+inir status                # 版本、运行时路径、仓库路径
+inir settings              # 打开设置窗口（也可 Super+,）
+inir doctor / inir logs    # 排错
+inir update                # 升级（下载预编译 parts）
+inir panel-family set iris # 切 family：material / iris / waffle / nihil（Super+Shift+W 也能切）
+```
+
+IPC：`inir ipc <target> <function>`，常用 target：`bar`、`settings`、`overview`、`session`、`clipboard`、`wallpaperLauncher`、`wallpaperSelector`、`panelFamily`。
+
+## 3. 我改过什么（相对 iNiR 默认）
+
+| 键 | 值 | 原因 |
+| --- | --- | --- |
+| `panelFamily` | `iris` | 选中 iRiS 外观 |
+| `welcomeWizard.completed` / `skipped` | `true` | 跳过首次向导 |
+| `appearance.theme` | `catppuccin-mocha` | 默认 `auto` 会按壁纸亮度乱切，导致 DSH 变浅色 |
+| `appearance.wallpaperTheming.terminalGenerationProps.forceDarkMode` | `true` | 终端配色永远走暗色 |
+| `time.format` | `HH:mm` | 默认 `hh:mm`（12 小时制）显示错乱 |
+| `idle.lockTimeout` / `idle.onBattery.lockTimeout` | `0` | **关闭自动锁屏**：本机 PAM 先等指纹约 40 秒才轮到密码，无人值守极易锁死（曾用 ydotool 才救回来） |
+
+另外全局：`gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'`。
+
+## 4. 必应每日壁纸（自动换）
+
+- 脚本：`~/.local/bin/bing-wallpaper.sh`
+  - 数据源 `https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN`
+  - 下载 `${urlbase}_UHD.jpg`（失败退 `_1920x1080.jpg`）→ `~/Pictures/Wallpapers/bing/bing-<startdate>.jpg`，并写同名 `.txt`（标题 + 版权）
+  - 只保留最近 14 张（`BING_WALLPAPER_KEEP`）
+  - 应用方式：`~/.config/quickshell/inir/scripts/colors/switchwall.sh --image <图> --mode dark`（换壁纸 + 重算配色 + 写 config）
+  - 日志：`~/.local/state/bing-wallpaper.log`；`--no-apply` 只下载不换；`--idx N` 取 N 天前
+- 定时：`bing-wallpaper.timer`（每日 **07:01** + 登录后延迟一次）
+  ```bash
+  systemctl --user list-timers bing-wallpaper.timer
+  systemctl --user start bing-wallpaper.service   # 立刻手动跑一次
+  journalctl --user -u bing-wallpaper.service -n 30
+  ```
+- iNiR 侧配置：`background.wallpaperPath` 指向当前那张；想让它按目录自动轮换，可把 `background.autoWallpaper.enable = true`、`folder` 设为 `~/Pictures/Wallpapers/bing`。
+
+## 5. 键位（iNiR/iRiS 自带）
+
+| 快捷键 | 作用 |
+| --- | --- |
+| Super | 打开概览 |
+| Super + D | Spotlight 搜索 |
+| Super + A | 浮动 / 平铺切换 |
+| Super + Q | 关闭窗口 |
+| Super + F | 全屏 |
+| Super + , | iNiR 设置 |
+| Super + Shift + W | 切换 family（material / iris / waffle / nihil） |
+| Super + 1..9 / 方向键 | niri 原生工作区与焦点（见 config.d/70-binds.kdl） |
+
+## 6. 回退 / 换回
+
+```bash
+# 回到 Clavis 壳（还装着）
+systemctl --user disable --now clavis-shell.service   # 如果之前启用了
+inir stop
+systemctl --user enable --now clavis-shell.service
+
+# 完全回到 waybar/mako（旧配置）
+tar -xzf ~/backups/niri-full-backup-20261205-2251.tar.gz -C ~
+```
+> 注意：iNiR 会重写 `~/.config/niri/config.kdl`，所以解包前先把它挪走。
+
+## 7. 已知问题
+
+- 顶栏时钟曾显示 `25:10` 这类怪值；把 `time.format` 从 `hh:mm` 改成 `HH:mm` 后基本正常，但仍比系统时间快十几分钟（iNiR 自身 bug，可在 设置 › 顶部栏 › 时钟 里换样式验证）。
+- iNiR 的 niri 配置**没有命名工作区**，开机后所有窗口都在同一个滚动工作区里；要恢复 1..6 固定工作区，在 `90-user-extra.kdl` 里加 `workspace "1"` … `workspace "6"`。
+- 首次装完要求**重启电脑**（新用户组 video/i2c/input 只在重新登录时生效）；未重启时个别功能可能缺权限。
+- 缺 ddcutil（外接屏亮度）、rclone 等可选依赖，`inir doctor` 会提示，不影响主流程。
+
+---
+
+## 8. 登录界面：SDDM + iNiR 的 ii-pixel（2026-12-06 配置）
+
+登录界面用的是 **SDDM**（不是 GDM），主题是 iNiR 自带的 **ii-pixel**，greeter 本身跑在 **niri Wayland** 上。
+
+| 文件 | 内容 |
+|---|---|
+| `/etc/sddm.conf.d/99-inir-theme.conf` | `[Theme] Current=ii-pixel` |
+| `/etc/sddm.conf.d/98-inir-greeter.conf` | `[General] DisplayServer=wayland` + `[Wayland] CompositorCommand=/usr/bin/niri -c /usr/share/inir/sddm/niri-greeter.kdl` |
+| `/usr/share/sddm/themes/ii-pixel/` | 主题本体（LoginCover / LoginFrame / LoginLens / ClassicLogin / WaffleLogin / LoginCore） |
+| `/var/lib/sddm/state.conf` | 预置 `User=$USER`、`Session=niri.desktop` → 登录默认选你、默认进 niri |
+| 服务 | `sddm` enabled，`gdm` disabled，`display-manager.service → sddm.service` |
+
+- 设置页：iNiR 设置 › 锁屏与登录 › 登录 —— **登录样式**（封面 / 框架 / 透镜）、**登录界面**（自动 / iRiS / Waffle / 经典），配色随壁纸自动同步。
+- 重装/更新主题：`cd ~/Projects/inir && INIR_SDDM_AUTO_APPLY=yes INIR_SDDM_ENABLE_SERVICE=yes INIR_SDDM_GREETER=niri ./scripts/sddm/install-pixel-sddm.sh`
+- 预览（不动当前会话）：`sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/ii-pixel`
+- **回退到 GDM**：TTY（`Ctrl+Alt+F3`）登录后
+  ```bash
+  sudo systemctl disable --now sddm
+  sudo systemctl enable --force gdm
+  sudo reboot
+  ```
+
+## 9. Fedora 大版本升级清单（44 → 45）
+
+> 📌 同一份清单另存了一份**能在 TTY 里读的纯文本**：`~/backups/UPGRADE-44-to-45.md`
+> （上半部分全 ASCII 命令——TTY 控制台字体通常没有中文，中文会变方块；下半部分是解释）。
+> 本文件也复制到了 `~/backups/niri-inir-README.md`。升级翻车时 `cat ~/backups/UPGRADE-44-to-45.md` 即可。
+
+```bash
+# ① 升级前
+inir stop
+tar -czf ~/backups/pre-upgrade-$(date +%F).tar.gz \
+    ~/.config/{niri,inir,quickshell} ~/.local/bin/bing-wallpaper.sh \
+    ~/.config/systemd/user/{inir.service,bing-wallpaper.service,bing-wallpaper.timer}
+sudo dnf upgrade --refresh
+sudo dnf system-upgrade download --releasever=45 --allowerasing
+sudo dnf system-upgrade reboot
+```
+
+```bash
+# ② 升级后
+niri validate -c ~/.config/niri/config.kdl     # KDL 语法/action 名每年都可能变
+inir doctor                                    # 看缺什么
+inir update                                    # 更新 iNiR 本体 + 预编译 parts
+cd ~/Projects/inir && INIR_SDDM_AUTO_APPLY=yes INIR_SDDM_ENABLE_SERVICE=yes \
+    INIR_SDDM_GREETER=niri ./scripts/sddm/install-pixel-sddm.sh
+systemctl --user daemon-reload
+inir logs                                      # 起不来时先看日志
+```
+
+注意：
+- niri 的动作名/KDL 语法在大版本间会删改（25.05→26.04 就删了 `toggle-touchpad`、`move-column-to-new-workspace-below/above`），升级后**必须**跑一次 `niri validate`。
+- Fedora 官方只测试 Workstation(GNOME) 升级路径；niri + 第三方壳第一天出问题的概率高于 GNOME，请留时间排错。
+- 保留 GNOME 的实际价值：升级翻车时还有 `gdm` + `gnome-shell` 这个完整备用桌面可以进（`rpm -q --whatrequires gnome-shell` 里就有 `gdm`，所以卸 GNOME 会连带卸 GDM）。
+
+## 10. 不在 rpm 里的部件（升级后可能需要重建）
+
+| 部件 | 位置 | 怎么装的 | 坏了的表现 | 修复 |
+|---|---|---|---|---|
+| **M3Shapes**（QML 插件） | `/usr/lib64/qt6/qml/M3Shapes` | cmake 装到 `/usr`（非 rpm） | 启动报 `module "M3Shapes" is not installed` | `cd ~/Projects/m3shapes && cmake -B build -DCMAKE_INSTALL_PREFIX=/usr && ninja -C build && sudo cmake --install build` |
+| **libcava.so** | `/usr/local/lib64/libcava.so`、`/usr/local/include/cava/`、`/usr/local/lib64/pkgconfig/libcava.pc` | 用 **g++** 从 cava 的 `cavalib` 分支编（gcc 会导出 C 符号，必须 C++） | 报 `undefined symbol: _Z9cava_initijiidii` | 重编 + `sudo ldconfig` |
+| **key-cli** | `/usr/local/lib/key-cli/venv`、`/usr/local/bin/key`、`/usr/local/bin/key-sysmon` | `pip wheel` + venv 手工部署 | `key version` 报错；CapsLock 通知/录音/IPC 失效 | 重建 venv 重新部署（Python 大版本跳会直接废掉 venv） |
+| ii-pixel SDDM 主题 | `/usr/share/sddm/themes/ii-pixel`、`/etc/sddm.conf.d/9{8,9}-inir-*.conf`、`/usr/share/inir/sddm/niri-greeter.kdl` | iNiR 脚本（非 rpm） | 登录界面变回默认样式或黑屏 | 重跑 `install-pixel-sddm.sh` |
+| iNiR 本体 | `~/.config/quickshell/inir`、`~/.local/bin/inir`、`~/.local/share/inir` | `./setup install` | 壳起不来 | `inir update`；必要时重跑 `./setup install` |
+| 必应壁纸脚本 | `~/.local/bin/bing-wallpaper.sh` + `~/.config/systemd/user/bing-wallpaper.{service,timer}` | 自写 | 不再自动换壁纸 | `systemctl --user daemon-reload && systemctl --user restart bing-wallpaper.timer` |
+| quickshell + Clavis（**已停用**） | `/usr/local/bin/{quickshell,qs}`、`/usr/local/lib64/qt6/qml/Clavis` | 源码 cmake 装到 `/usr/local` | —— | 可直接删掉 |
+
+**rpm 管、升级不用管**：niri、awww（0.12.1，壁纸后端）、sddm、qt6 全家、iNiR 依赖的 KDE 主题框架（plasma-integration / kf6-frameworkintegration / breeze-gtk / kvantum / kde-cli-tools / kdialog）、PAM/polkit/gnome-keyring。
+
+## 11. 文件管理器：iNiR Files 是**独立**的（不依赖 GNOME / Nautilus）
+
+- 启动器：`~/.local/bin/inir-files` → `~/.local/share/inir/files/current/bin/inir-files`（bash）
+  → 用 **qs-rs**（iNiR 自带的 Quickshell 运行时）跑 QML 界面，后端是 `libexec/inir-files-core`（Rust，8 MB ELF），**完全没有 GTK / Nautilus 依赖**。
+- 自带能力：Miller 列（Ctrl+3）、照片画廊（Ctrl+4）、命令面板（Ctrl+K）、磁盘占用透镜（Ctrl+Shift+U）、Markdown/代码/PDF/音视频预览、EXIF/HDR 元数据、**内置 LocalSend v2.1 局域网互传**（就是截图里那个弹窗）、以管理员打开（pkexec）、原生 XDG portal 文件选择器。
+- 向 D-Bus 提供 `org.freedesktop.FileManager1`（应用的"在文件夹中显示"）与 `org.freedesktop.impl.portal.FileChooser`。
+- 与 iNiR 的关系：监听 iNiR 生成的 `app-palette.json` / `app-look.json` / `theme-meta.json` 实时同步配色、字体、圆角、缩放；**没有 iNiR 时回退到中性 graphite 配色**，单独也能跑。
+- 结论：**卸掉 GNOME 不影响它**。Nautilus 只是"想用 GNOME 原生文件管理器"时才需要（现在 `nautilus` 还装着，默认文件管理器仍是 Nautilus，iNiR Files 没去抢）。

@@ -1,0 +1,12 @@
+[Unit]
+Description=每天抓一次必应壁纸
+
+[Timer]
+# 登录后 2 分钟先跑一次，之后每天 07:00 更新
+OnStartupSec=2min
+OnCalendar=*-*-* 07:00:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=必应每日壁纸（下载并应用到 iNiR 桌面）
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/bing-wallpaper.sh
+# 让脚本能拿到会话里的 Wayland 变量
+Environment=XDG_RUNTIME_DIR=/run/user/1000

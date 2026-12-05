@@ -1,0 +1,97 @@
+# .bashrc
+
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
+# User specific environment
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
+    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+fi
+export PATH
+
+# Uncomment the following line if you don't like systemctl's auto-paging feature:
+# export SYSTEMD_PAGER=
+
+# User specific aliases and functions
+if [ -d ~/.bashrc.d ]; then
+    for rc in ~/.bashrc.d/*; do
+        if [ -f "$rc" ]; then
+            . "$rc"
+        fi
+    done
+fi
+unset rc
+
+# opencode
+export PATH=__HOME__/.opencode/bin:$PATH
+
+# Anthropic
+export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+export ANTHROPIC_API_KEY="<在这里填你的 key，不要提交进 git>"
+export ANTHROPIC_MODEL=deepseek-v4-pro
+export ANTHROPIC_SMALL_FAST_MODEL=deepseek-v4-flash
+
+# JAVA
+export JAVA_HOME="/var/lib/flatpak/app/com.google.AndroidStudio/current/active/files/extra/jbr"
+
+# ----- toggl-cli 快捷别名 -----
+toggl-start() {
+  if [ $# -eq 0 ]; then
+    # 没给描述，用当前目录名当线索
+    local hint=$(basename "$PWD")
+    toggl entry start -d "$hint" --json 2>&1
+  else
+    toggl entry start -d "$*" --json 2>&1
+  fi
+}
+
+toggl-stop() {
+  toggl entry stop --json 2>&1
+}
+
+toggl-st() {
+  toggl entry list --since today 2>&1
+}
+export CLAWHUB_REGISTRY=https://skill.xfyun.cn
+
+# ----- HarmonyOS / DevEco CLI (devecocli) -----
+# 环境变量集中在 ~/.config/harmonyos/env.sh（CLT 路径 / JDK21 / hdc / hvigorw）
+export NODE_OPTIONS="--dns-result-order=ipv4first"   # Clash fake-ip DNS 兜底
+[ -f "$HOME/.config/harmonyos/env.sh" ] && . "$HOME/.config/harmonyos/env.sh"
+
+# ----- Bitwarden CLI（~/.local/bin/bw，服务器 https://bitwarden.flykhan.com）-----
+# 首次：bw login <邮箱>；之后：bwenv 解锁并把会话导出到当前 shell，
+# 会话过期后重新执行 bwenv。可带参数透传给 bw unlock，如 `bwenv 我的主密码`。
+bwenv() {
+  local s
+  s="$(bw unlock --raw "$@")" || {
+    echo "bwenv: 解锁失败（没登录就先 bw login <邮箱>，或用 bw status 查看状态）" >&2
+    return 1
+  }
+  export BW_SESSION="$s"
+  echo "BW_SESSION 已导出；会话过期后重新执行 bwenv" >&2
+}
+
+# iNiR launcher PATH
+case ":$PATH:" in
+  *:"__HOME__/.local/bin":*) ;;
+  *) export PATH="__HOME__/.local/bin:$PATH" ;;
+esac
+# end iNiR launcher PATH
+
+# iNiR environment
+# Terminal colors (Material You from the wallpaper) and the prompt only where someone types: ssh commands, scp and
+# scripts that read this file get clean output
+case $- in *i*)
+  if [ -f ~/.local/state/quickshell/user/generated/terminal/sequences.txt ]; then
+    cat ~/.local/state/quickshell/user/generated/terminal/sequences.txt
+  fi
+  # Starship prompt (fish is wired via config.fish; bash needs its own init)
+  if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init bash)"
+  fi
+  ;;
+esac
+# end iNiR
