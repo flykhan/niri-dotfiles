@@ -176,3 +176,29 @@ inir logs                                      # 起不来时先看日志
 - 向 D-Bus 提供 `org.freedesktop.FileManager1`（应用的"在文件夹中显示"）与 `org.freedesktop.impl.portal.FileChooser`。
 - 与 iNiR 的关系：监听 iNiR 生成的 `app-palette.json` / `app-look.json` / `theme-meta.json` 实时同步配色、字体、圆角、缩放；**没有 iNiR 时回退到中性 graphite 配色**，单独也能跑。
 - 结论：**卸掉 GNOME 不影响它**。Nautilus 只是"想用 GNOME 原生文件管理器"时才需要（现在 `nautilus` 还装着，默认文件管理器仍是 Nautilus，iNiR Files 没去抢）。
+## 12. 配置已经进 git（2026-12-06 起）
+
+- 仓库：**https://github.com/flykhan/niri-dotfiles**（**Private**，不要改成 public，`config.json` 里有热点密码）
+- 本地路径：`~/Projects/dotfiles-niri`
+- 结构：`files/` = `$HOME` 镜像；`gnome/` = 应用抽屉 dconf 导出；`docs/` = 本文档 + 升级速查；`tools/` = 存档/恢复脚本
+
+```bash
+cd ~/Projects/dotfiles-niri
+
+# 改完东西，一条命令存档并推送（没有变化不会产生空提交）
+./tools/save.sh "调了顶栏时钟格式"
+
+# 看历史 / 对比 / 回滚
+git log --oneline
+git diff HEAD~1 -- files/.config/niri/config.d/70-binds.kdl
+git checkout HEAD~1 -- files/.config/inir/config.json && ./tools/restore.sh --only .config/inir
+
+# 恢复（先自动备份现有配置到 ~/backups/dotfiles-restore-<时间>/）
+./tools/restore.sh --dry-run     # 先看会覆盖什么
+./tools/restore.sh               # 全量恢复
+```
+
+- **每日自动存档**：`systemctl --user status dotfiles-autosave.timer`（23:40 提交+推送，无变化则跳过）。
+  关掉：`systemctl --user disable --now dotfiles-autosave.timer`
+- 提交签名被关掉了（`git config commit.gpgsign false`）——因为 GPG 走 pinentry，在 systemd timer 里没有 tty 会失败。
+- ⚠️ `docs/bashrc.reference` 里的 `ANTHROPIC_API_KEY` 已打码；原 `~/.bashrc` 里是明文，建议换一个 key。

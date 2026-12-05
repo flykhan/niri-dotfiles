@@ -46,6 +46,14 @@ for p in "${PATHS[@]}"; do
   fi
 done
 
+# 文档：把工作区的交接文档与升级速查表一起纳入版本控制
+mkdir -p "$REPO/docs"
+for pair in "$HOME_DIR/Projects/dsh_default_workspace/niri-inir-README.md:handover.md" \
+            "$HOME_DIR/backups/UPGRADE-44-to-45.md:UPGRADE-44-to-45.md"; do
+  src="${pair%%:*}"; dst="${pair##*:}"
+  [ -f "$src" ] && cp -a "$src" "$REPO/docs/$dst"
+done
+
 # GNOME 应用抽屉分类（dconf 导出），niri 下用不到，但换个会话还要用
 if command -v dconf >/dev/null 2>&1; then
   mkdir -p "$REPO/gnome"
