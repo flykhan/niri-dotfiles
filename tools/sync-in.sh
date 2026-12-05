@@ -13,9 +13,6 @@ PATHS=(
   .config/inir/config.json
   .config/kitty/kitty.conf
   .config/fuzzel/fuzzel.ini
-  .config/waybar/config.jsonc
-  .config/waybar/style.css
-  .config/mako/config
   .config/xdg-desktop-portal/portals.conf
   .config/environment.d/cursor.conf
   .config/gtk-3.0/settings.ini

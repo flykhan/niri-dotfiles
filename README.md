@@ -19,8 +19,6 @@ files/                        # 与 $HOME 一一对应的镜像，restore 时原
 │   ├── inir/config.json      # iNiR 全部设置（88 KB，含 family/主题/面板/快捷键）
 │   ├── kitty/kitty.conf      # Catppuccin Mocha 终端
 │   ├── fuzzel/fuzzel.ini     # 启动器
-│   ├── waybar/               # 旧壳（已停用，留作回退）
-│   ├── mako/config           # 旧通知（已停用，留作回退）
 │   ├── xdg-desktop-portal/portals.conf
 │   ├── environment.d/cursor.conf
 │   ├── gtk-3.0|gtk-4.0/settings.ini
@@ -87,7 +85,6 @@ inir restart        # 或 inir stop && inir start
 | libcava.so | `/usr/local/lib64/libcava.so`（必须用 g++ 编） |
 | key-cli | `/usr/local/lib/key-cli/venv`、`/usr/local/bin/key` |
 | SDDM ii-pixel 主题 | `/usr/share/sddm/themes/ii-pixel`（`inir/scripts/sddm/install-pixel-sddm.sh`） |
-| Clavis（已停用） | `/usr/local/bin/{quickshell,qs}` |
 
 ## ⚠️ 安全
 
@@ -96,6 +93,7 @@ inir restart        # 或 inir stop && inir start
 
 ## 时间线
 
-- 2026-12-05 从 GNOME 迁到 niri，先手写 waybar/mako 配置，再换成 Clavis 壳
+- 2026-12-05 从 GNOME 迁到 niri（当时用 waybar/mako，后来换成 Clavis 壳）
 - 2026-12-06 换成 iNiR 3.2.0（family=iris）、SDDM ii-pixel 登录、必应每日壁纸、卸载 iNiR 带进来的 KDE 桌面组件
+- 2026-12-06 **移除早期的 waybar/mako 与 Clavis 那一套**：仓库里删掉 `files/.config/{waybar,mako}`，系统里删掉 `/usr/local/bin/{qs,quickshell}`（225 MB）、`/etc/xdg/quickshell/clavis`、`/usr/lib64/qt6/qml/Clavis`、`clavis-shell.service`；旧文件仍能从 git 历史（`git show fd0d7b4`）或 `~/backups/removed-20261206/` 取回
 - 详见 `docs/handover.md`

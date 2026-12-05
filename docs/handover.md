@@ -202,3 +202,19 @@ git checkout HEAD~1 -- files/.config/inir/config.json && ./tools/restore.sh --on
   关掉：`systemctl --user disable --now dotfiles-autosave.timer`
 - 提交签名被关掉了（`git config commit.gpgsign false`）——因为 GPG 走 pinentry，在 systemd timer 里没有 tty 会失败。
 - ⚠️ `docs/bashrc.reference` 里的 `ANTHROPIC_API_KEY` 已打码；原 `~/.bashrc` 里是明文，建议换一个 key。
+
+## 13. 已移除：早期的 waybar/mako 与 Clavis 那一套（2026-12-06）
+
+用户明确说"最开始 waybar、参考 statindet/quickshell 那一套不要了"，已清理：
+
+| 位置 | 内容 | 处置 |
+|---|---|---|
+| `/usr/local/bin/quickshell` + `qs` | Clavis 用的 quickshell 0.3.2（225 MB） | 已删除 |
+| `/etc/xdg/quickshell/clavis` | Clavis 壳配置 | 已删除 |
+| `/usr/lib64/qt6/qml/Clavis` | Clavis 原生 QML 插件 | 已删除 |
+| `/usr/lib/systemd/user/clavis-shell.service` | Clavis 用户服务单元 | 已删除 |
+| `~/.config/waybar`、`~/.config/mako` | 最早的顶栏/通知配置 | 移到 `~/backups/removed-20261206/` |
+| 仓库 `files/.config/{waybar,mako}` | 同上 | `git rm`，历史仍可追（`git show fd0d7b4`） |
+
+**保留**（iNiR 依赖，别删）：`/usr/lib64/qt6/qml/M3Shapes`、`/usr/local/lib64/libcava.so`、`/usr/local/lib/key-cli/venv` + `/usr/local/bin/key`。
+源码检出还在：`~/Projects/quickshell-src`（2.9 GB）、`~/Projects/quickshell-clavis`（346 MB）——要腾空间可以删，删了不影响运行（Clavis 已不再使用）。
