@@ -624,5 +624,19 @@
   "“%1” added to bookmarks": "已将“%1”添加到书签",
   "“%1” is already there": "“%1”已存在",
   "“%1” made": "已创建“%1”",
-  "“%1” needs a password": "“%1”需要密码"
+  "“%1” needs a password": "“%1”需要密码",
+  "Allow this AppImage to execute and run it with your rights.": "允许此 AppImage 以你的权限运行。",
+  "Conversion failed; the original was kept": "转换失败，原文件已保留",
+  "Convert": "转换",
+  "Convert to…": "转换为…",
+  "Converted, but the original could not safely be moved to the trash": "已转换，但原文件无法安全移入回收站",
+  "Converting": "正在转换",
+  "Move original to trash after conversion": "转换后将原文件移入回收站",
+  "No installed converter supports this format": "没有已安装的转换器支持此格式",
+  "Original": "原文件",
+  "Quality (1–100)": "质量（1–100）",
+  "Save beside the original. Existing files are never overwritten.": "保存到原文件旁边。已有文件不会被覆盖。",
+  "The original can be restored from the trash. Existing files are never overwritten.": "原文件可从回收站恢复。已有文件不会被覆盖。",
+  "Width in pixels (optional)": "宽度（像素，可选）",
+  "“%1” converted": "“%1” 已转换"
 }
