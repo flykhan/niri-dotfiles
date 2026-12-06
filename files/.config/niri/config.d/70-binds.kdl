@@ -91,7 +91,7 @@ binds {
     Mod+Return { spawn "inir" "terminal"; }
 
     // File manager
-    Super+E { spawn "nautilus"; }
+    Super+E { spawn "__HOME__/.local/bin/inir-files"; }
 
     // Browser
     Super+W { spawn "inir" "browser"; }
