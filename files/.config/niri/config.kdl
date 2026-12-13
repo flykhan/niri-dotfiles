@@ -49,3 +49,13 @@ include "config.d/60-animations.kdl"
 include "config.d/70-binds.kdl"
 include "config.d/80-layer-rules.kdl"
 include "config.d/90-user-extra.kdl"
+
+output "HDMI-A-1" {
+    position x=0 y=0
+    mode "1920x1080@75.002"
+    scale 1.25
+}
+
+output "eDP-1" {
+    position x=1536 y=0
+}
