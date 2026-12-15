@@ -26,6 +26,9 @@ SECRET_KEYS = {"password", "passwd", "psk", "secret", "apiKey", "api_key", "toke
 # 这些后缀的键名虽然含 "key"，但内容不是凭据
 SAFE_SUFFIXES = ("_link", "_description", "_id", "requires_key", "_get_link", "_get_description")
 
+# 额外的定点脱敏：具体的位置信息（键名不像凭据，但会暴露住址所在城区）
+EXTRA_PATHS = {"weather.city"}
+
 check_only = "--check" in sys.argv
 
 
@@ -37,7 +40,7 @@ def redact(node, path=""):
             full = f"{path}.{kl}" if path else kl
             low = kl.lower()
             if (
-                low in {s.lower() for s in SECRET_KEYS}
+                (low in {s.lower() for s in SECRET_KEYS} or full in EXTRA_PATHS)
                 and not low.endswith(SAFE_SUFFIXES)
                 and isinstance(v, str)
                 and v.strip()
