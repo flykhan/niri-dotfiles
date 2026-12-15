@@ -27,3 +27,29 @@ open(p, "w", encoding="utf-8").write(s2)
 print(f"✓ supportedLocales 已改为: {cur}")
 PY
 echo "重启文件管理器生效（关掉窗口再开，或：pkill -f 'inir-files/.*shell.qml'）"
+
+# doctor 的 "Quickshell/Qt ABI → Runtime integrity" 会拿 files/<ver>/.inir-bundle.json
+# 里每个文件的 sha256 核对实际内容；上面改过 I18n.qml，所以要把这一条的哈希重签，
+# 否则 doctor 会一直报 "active files do not match their verified installation receipt"。
+python3 - "$root" <<'PY'
+import hashlib, json, os, sys
+root = sys.argv[1]
+ver_root = os.path.dirname(os.path.dirname(root))   # …/files/<ver>
+bp = os.path.join(ver_root, ".inir-bundle.json")
+rel = "share/inir-files/services/I18n.qml"
+if not os.path.exists(bp):
+    print(f"⚠ 没有 {bp}，跳过重签")
+    raise SystemExit(0)
+meta = json.load(open(bp))
+entry = meta.get("Files", {}).get(rel)
+if entry is None:
+    print(f"⚠ 清单里没有 {rel}，跳过重签")
+    raise SystemExit(0)
+actual = hashlib.sha256(open(os.path.join(root, "services/I18n.qml"), "rb").read()).hexdigest()
+if entry.get("Hash") == actual:
+    print("✓ 运行清单哈希已一致")
+else:
+    entry["Hash"] = actual
+    json.dump(meta, open(bp, "w"), separators=(",", ":"))
+    print(f"✓ 已重签 {rel} 的哈希")
+PY

@@ -229,3 +229,68 @@ git checkout HEAD~1 -- files/.config/inir/config.json && ./tools/restore.sh --on
 
 **保留**（iNiR 依赖，别删）：`/usr/lib64/qt6/qml/M3Shapes`、`/usr/local/lib64/libcava.so`、`/usr/local/lib/key-cli/venv` + `/usr/local/bin/key`。
 源码检出还在：`~/Projects/quickshell-src`（2.9 GB）、`~/Projects/quickshell-clavis`（346 MB）——要腾空间可以删，删了不影响运行（Clavis 已不再使用）。
+
+## 14. 2026-12-15：升级到 iNiR 3.2.1 + 重做中文/指纹补丁
+
+- 版本：`3.2.0` → **`3.2.1`**（commit `b0f97e4d`，stable）。快照 `20261215-115156-605614646-6f808a1`，翻车用 `inir rollback`。
+- 新增依赖：**gpu-screen-recorder 6.2.1**（源码编译，装到 `/usr/local/bin`），替换了 wf-recorder。
+- 偏好变化：通知/会话音效默认**关闭**，默认音效包改为 **Orbit**（自定义的保留）。
+
+### 补丁（`~/Projects/dotfiles-niri/patches/`，`inir update` 后会丢，重跑即可）
+
+| 脚本 | 作用 |
+|---|---|
+| `apply-inir-zh.sh` | 中文翻译，按字典分文件：`zh/shell.json`(269) / `ii`(150) / `iris`(23) / `waffle`(54) / `nihil`(6) |
+| `apply-inir-lock-fingerprint.sh` | **新增**：锁屏指纹探测重试（开机 fprintd 未就绪导致指纹按钮整场消失）|
+| `apply-inir-files-zh.sh` | iNiR Files 中文 644 条 + `I18n.qml` 语言白名单 |
+| `apply-inir-mod-e.sh` | Mod+E → iNiR Files |
+
+一键：`cd ~/Projects/dotfiles-niri/patches && ./apply-inir-zh.sh && ./apply-inir-lock-fingerprint.sh && ./apply-inir-files-zh.sh && ./apply-inir-mod-e.sh && inir restart`
+
+### `inir doctor` 唯一失败项
+
+`✗ Qt theming — Darkly Qt style not installed`：Fedora 仓库没有这个包，得从
+<https://github.com/AlessioC31/darkly> 源码编译。只影响"Qt 应用是否跟随 Material You 配色"，
+不影响外壳。另：`Readex Pro` 字体可选缺失。
+
+### 小坑
+
+`/opt/devecostudio/sdk/default/openharmony/toolchains/diff` 在 PATH 里顶掉了系统 `diff`，
+连 `diff -u` 都不支持。脚本里用 `/usr/bin/diff`。
+
+## 15. 2026-12-15：锁屏"密码解不开"事故（authselect 指纹截胡 + kmscon 抢 DRM）
+
+现象：锁屏敲正确密码毫无反应。`journalctl --user` 里刷：
+
+```
+WARN qml: [LockContext] PAM timeout - aborting conversation
+pam: error while authenticating: Permission denied
+PAM _pam_init_handlers: no default config other
+```
+
+一次事故三个根因，互不相干：
+
+| # | 根因 | 证据 | 处理 |
+|---|---|---|---|
+| 1 | authselect 开了 **with-fingerprint** → `/etc/authselect/system-auth:8` 有 `auth sufficient pam_fprintd.so`；锁屏密码 `PamContext` 没写 config，Quickshell 缺省用 PAM 服务 **`login`** → `/etc/pam.d/login` include system-auth → 敲密码时 PAM 先去等指纹，iNiR 的 `pamTimeoutTimer`(10s) 先到期 | `qs --qs-pam-helper /etc/pam.d login $USER` 回的是 `Place your finger…` 而不是 `Password:` | `sudo authselect disable-feature with-fingerprint`（现 features：with-silent-lastlog、with-mdns4） |
+| 2 | 屏幕其实停在 **tty3 的 kmscon**，且 kmscon 长期握着 DRM master → niri `Page flip commit failed … Permission denied (os error 13)` → 黑屏 | `/sys/kernel/debug/dri/1/clients`：`kmscon master=y`，niri 不在列表 | 应急 `sudo loginctl activate <session-id>` 切回 niri 的 VT；kmscon（tty3/4/5/6，8月30日 enable）用户决定暂不动 |
+| 3 | 指纹报 `Authorization denied … Claim … Device was already claimed`：锁屏 750ms 重试循环 + 卡死的 helper 反复抢设备；且 fprintd 的 polkit `verify` 是 `allow_inactive=no`，**会话不活跃时必然 Permission denied** | `journalctl -u fprintd` | 卡死 helper 掉线后自愈；`fprintd-verify $USER` 能正常 `Verify started!`。3 枚指纹在（Synaptics），锁屏活跃时才可用 |
+
+顺带确认：`/etc/pam.d/sddm` 在 12-13 被加过 `pam_unix` + `pam_fprintd`（备份 `sddm.bak-20261213`），本次**未动**，不影响密码登录。
+
+新增防回退：
+
+- `/etc/pam.d/inir-lock`：只 `include password-auth` 的纯密码服务。
+- `patches/apply-inir-lock-pam-password.sh`：给锁屏密码 `PamContext` 加 `config: "inir-lock"`（幂等，`inir update` 后重跑）。打完要 `inir restart`。
+
+### 排障小工具
+
+```bash
+# 锁屏密码走哪个 PAM 服务、会不会先等指纹（最关键的一条）
+printf '$USER\n' | qs --qs-pam-helper /etc/pam.d login $USER        # 应回 Password:
+printf '$USER\n' | qs --qs-pam-helper /etc/pam.d inir-lock $USER    # 纯密码
+# 谁握着 DRM master
+sudo cat /sys/kernel/debug/dri/1/clients | awk 'NR==1 || / y /'
+# 切回桌面 VT
+sudo loginctl activate $(loginctl list-sessions --no-legend | awk '$4=="seat0"{print $1}')
+```

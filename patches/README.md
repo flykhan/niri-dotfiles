@@ -6,8 +6,32 @@ iNiR 的 `inir update` 会覆盖 `~/.config/quickshell/inir/translations/`、
 
 | 脚本 | 作用 | 目标文件 |
 | --- | --- | --- |
-| `apply-inir-zh.sh` | iNiR 中文翻译修正（147 条，含电池页与 172 条漏翻）| shell `translations/zh_CN.json` + 4 个 `plugins/*/translations/zh_CN.json`（插件优先级更高，必须一起打）|
+| `apply-inir-zh.sh` | iNiR 中文翻译修正（共 499 条，按字典分文件）| shell `translations/zh_CN.json` + 4 个 `plugins/*/translations/zh_CN.json`（插件优先级更高，必须一起打）|
+| `apply-inir-lock-fingerprint.sh` | 锁屏指纹探测重试（开机时 fprintd 未就绪导致指纹按钮整场消失）| `~/.config/quickshell/inir/modules/shared/lock/LockContext.qml` |
 | `apply-inir-mod-e.sh` | 把 Mod+E 从 nautilus 改成 iNiR Files | `~/.config/niri/config.d/70-binds.kdl`（改完自动 `niri validate`）|
-| `apply-inir-files-zh.sh` | 给 iNiR Files 补中文（626 条，上游只有西班牙语）| `~/.local/share/inir/files/current/share/inir-files/i18n/zh_CN.json` |
+| `apply-inir-files-zh.sh` | 给 iNiR Files 补中文（644 条，上游只有西班牙语）| `~/.local/share/inir/files/current/share/inir-files/i18n/zh_CN.json` + `I18n.qml` 白名单 |
 
-打完后 `inir restart` 生效。补丁是幂等的，重复跑只会补差异。
+打完后 `inir restart` 生效。所有补丁都是幂等的，重复跑只会补差异。
+
+## 中文补丁的分文件结构（2026-12-15 起）
+
+以前是"一份 `inir-zh_CN.fixes.json` 打到所有 zh_CN.json"，会把 shell 的修正灌进插件字典。
+现在按字典分开：
+
+```
+zh/shell.json    → ~/.config/quickshell/inir/translations/zh_CN.json      268 条
+zh/ii.json       → plugins/ii/translations/zh_CN.json      (Material)    150 条
+zh/iris.json     → plugins/iris/translations/zh_CN.json    (iRiS)         23 条
+zh/waffle.json   → plugins/waffle/translations/zh_CN.json  (Waffle)       52 条
+zh/nihil.json    → plugins/nihil/translations/zh_CN.json   (NiHiL)         5 条
+```
+
+`inir-zh_CN.fixes.json`（旧的 147 条）已并入 `zh/shell.json`，仅作存档。
+`zh/shell.json` 里那 147 条是**用户自己的决定**，以后加新修正时不要覆盖它们。
+
+## 翻译审校约定
+
+- 品牌/专名保留拉丁原文：iNiR、iRiS、Waffle、NiHiL、Material、Prism、Glyph、Jay、Hub、SDDM、Quickshell、qs-rs、Wayland、Xwayland、Niri、Umbriel、Cava、Vulkan、OpenGL、EasyEffects、Gowall、Konachan、Polkit、Mission Center、Studio、Shelf、Escalonado、illogical-impulse、end-4
+- 人称一律"你"，不用"您"
+- 术语：Overview=概览、scrim=遮罩、pill=胶囊、Profile（电源语境）=电源方案、upscale=超分、Dock=程序坞、Shelf=搁架、Workspace=工作区、Trackpoint=指点杆、keyring=密钥环、vignette=晕影
+- 占位符 `%1 %2 %3` 的个数与顺序必须和原文一致（`apply-inir-zh.sh` 不校验这点，改完自己跑一遍）
