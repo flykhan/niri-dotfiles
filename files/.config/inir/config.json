@@ -83,7 +83,7 @@
         },
         "colorInvert": false,
         "customTheme": {
-            "darkmode": true,
+            "darkmode": false,
             "m3background": "#282828",
             "m3error": "#fb4934",
             "m3errorContainer": "#cc241d",
@@ -176,13 +176,14 @@
             "type": "auto"
         },
         "recentThemes": [
-            "tokyo-night",
-            "one-dark",
+            "angel-light",
+            "regalia",
+            "angel",
             "auto"
         ],
         "shellScale": 1,
         "softenColors": true,
-        "theme": "tokyo-night",
+        "theme": "angel-light",
         "themeSchedule": {
             "dayStart": "06:00",
             "dayTheme": "iris-ink",
@@ -5093,7 +5094,9 @@
         "invertPinnedItems": true,
         "monochromeIcons": true,
         "pinnedItems": [
-            "FlClash"
+            "FlClash",
+            "nm-applet",
+            "blueman"
         ],
         "showItemId": false
     },
@@ -5345,8 +5348,8 @@
                 "scale": 1
             },
             "material": "mica",
-            "styleFromMaterial": true,
-            "useMaterialColors": true
+            "styleFromMaterial": false,
+            "useMaterialColors": false
         },
         "tweaks": {
             "illustratedEmptyStates": false,

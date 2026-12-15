@@ -35,3 +35,34 @@
 //       position x=0 y=0
 //   }
 // ─────────────────────────────────────────────────────────────────────────────
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Flameshot (火焰截图)
+// ─────────────────────────────────────────────────────────────────────────────
+// Two things have to hold for Flameshot to work on niri:
+//
+// 1. Capture on Wayland goes through the XDG Desktop Portal, so
+//    ~/.config/xdg-desktop-portal/niri-portals.conf points Screenshot/ScreenCast
+//    at the wlr backend (niri implements zwlr-screencopy). The gnome backend
+//    needs gnome-shell and always fails here.
+//
+// 2. The editor must not be scaled. The portal hands it a 1920x1200 screenshot
+//    while a Wayland window at scale 1.25 lives in 1536x960 logical space, and
+//    Flameshot paints the image 1:1 in logical units — the frozen screen shows
+//    up zoomed and every selection lands on the wrong region. ~/.local/bin/
+//    flameshot runs it on Xwayland (1920x1200 X screen) with Qt scaling pinned
+//    to 1, which makes overlay, pointer and crops line up 1:1.
+
+// Tray icon + daemon, started once at login (resolves to the wrapper above)
+spawn-at-startup "flameshot"
+
+binds {
+    // Region select, then annotate in the Flameshot editor
+    Mod+Shift+F { spawn "flameshot" "gui"; }
+
+    // Whole screen straight to the clipboard, no editor. Goes through grim
+    // rather than `flameshot full -c`: with the tray daemon running, Flameshot's
+    // clipboard copy never reaches the Wayland clipboard.
+    Mod+Ctrl+F { spawn-sh "grim - | wl-copy --type image/png"; }
+}
