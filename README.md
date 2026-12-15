@@ -86,10 +86,22 @@ inir restart        # 或 inir stop && inir start
 | key-cli | `/usr/local/lib/key-cli/venv`、`/usr/local/bin/key` |
 | SDDM ii-pixel 主题 | `/usr/share/sddm/themes/ii-pixel`（`inir/scripts/sddm/install-pixel-sddm.sh`） |
 
-## ⚠️ 安全
+## ⚠️ 安全（仓库已公开）
 
-**这个仓库必须保持 Private。** `files/.config/inir/config.json` 里有一项 `hotspot.password`（热点密码），以及各种路径/账户显示名。
-公开前请先：`sed -i 's/"hotspot.password": "[^"]*"/"hotspot.password": ""/' files/.config/inir/config.json`
+`files/.config/inir/config.json` 里原本有一项 `hotspot.password`（热点密码）。公开前已经处理：
+
+- `tools/sanitize.py` 会把「键名本身是凭据字段」的字符串值清空（`password`/`passwd`/`psk`/`secret`/`apiKey`/`token`…，但跳过 `*_link`、`*_description` 这类说明字段）
+- `tools/sync-in.sh` 末尾自动调用它，所以每次存档都不会再写回真值
+- git 历史也重写过（`git filter-repo --replace-text`），旧提交里的密码已替换为 `REDACTED`
+
+检查有没有漏网：
+
+```bash
+./tools/sanitize.py --check        # 有残留则退出码 1
+git grep -inE "password|api[_-]?key|token|secret" $(git rev-list --all) -- files/ | head
+```
+
+注意：本机 `~/.config/inir/config.json` 里仍然是真密码（那是给 iNiR 用的），只有仓库镜像里是空的。
 
 ## 时间线
 

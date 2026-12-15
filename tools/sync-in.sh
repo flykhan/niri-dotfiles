@@ -65,6 +65,9 @@ if command -v dconf >/dev/null 2>&1; then
   gsettings get org.gnome.desktop.interface font-name        >> "$REPO/gnome/gsettings-snapshot.txt"
 fi
 
+# 仓库是公开的：同步完立刻把凭据字段涂掉（hotspot.password 等）
+"$REPO/tools/sanitize.py"
+
 printf '✓ 已同步 %d 项到 %s\n' "${#PATHS[@]}" "$DEST"
 [ "$missing" -gt 0 ] && printf '  （%d 项在本机不存在，已跳过）\n' "$missing"
 exit 0
