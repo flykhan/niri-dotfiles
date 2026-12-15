@@ -103,6 +103,45 @@ git grep -inE "password|api[_-]?key|token|secret" $(git rev-list --all) -- files
 
 注意：本机 `~/.config/inir/config.json` 里仍然是真密码（那是给 iNiR 用的），只有仓库镜像里是空的。
 
+## 换机器 / 换用户名怎么恢复
+
+仓库里的 `files/` 镜像**不含真实用户名**，路径全部写成占位符：
+
+| 占位符 | 写入时（`tools/sync-in.sh`） | 恢复时（`tools/restore.sh`） |
+|---|---|---|
+| `__HOME__` | `/home/你的用户名` → `__HOME__` | 展开成当前 `$HOME` |
+| `__USER__@__HOST__` | `用户名@主机名` → 占位符 | 展开成当前 `$USER@$HOSTNAME` |
+
+所以换一台机器、或者用户名不叫 `$USER` 都一样能恢复：
+
+```bash
+git clone https://github.com/flykhan/niri-dotfiles ~/Projects/dotfiles-niri
+cd ~/Projects/dotfiles-niri
+./tools/restore.sh --dry-run      # 先看会写哪些文件
+./tools/restore.sh                # 真正恢复（先把现有文件备份到 ~/backups/dotfiles-restore-<时间>）
+niri validate -c ~/.config/niri/config.kdl
+systemctl --user daemon-reload
+inir restart
+```
+
+替换规则只有这两条，纯文本文件才处理（二进制原样复制），具体实现见
+`tools/scrub-home.py`（写入）与 `tools/restore.sh` 里的 `expand_placeholders()`（展开）。
+
+**恢复后需要手工补的两项**（仓库里是空的，属于脱敏）：
+
+```bash
+# 1) 热点密码：iNiR 设置 › 网络，或直接改配置
+python3 - <<'EOF'
+import json, os, secrets
+p = os.path.expanduser("~/.config/inir/config.json")
+d = json.load(open(p)); d["hotspot"]["password"] = secrets.token_hex(8)
+json.dump(d, open(p, "w"), ensure_ascii=False, indent=4)
+EOF
+nmcli connection modify Hotspot 802-11-wireless-security.psk '<同一个新密码>'
+
+# 2) 天气城市：iNiR 设置里重新选一次（仓库里是空串，会走定位）
+```
+
 ## 时间线
 
 - 2026-12-05 从 GNOME 迁到 niri（当时用 waybar/mako，后来换成 Clavis 壳）

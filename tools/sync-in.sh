@@ -39,7 +39,7 @@ for p in "${PATHS[@]}"; do
   fi
   mkdir -p "$DEST/$(dirname "$p")"
   if [ -d "$src" ]; then
-    rsync -a --delete --exclude '*.bak' "$src/" "$DEST/$p/"
+    rsync -a --delete --exclude '*.bak*' "$src/" "$DEST/$p/"
   else
     cp -a "$src" "$DEST/$p"
   fi
@@ -64,6 +64,9 @@ if command -v dconf >/dev/null 2>&1; then
   gsettings get org.gnome.desktop.interface text-scaling-factor >> "$REPO/gnome/gsettings-snapshot.txt"
   gsettings get org.gnome.desktop.interface font-name        >> "$REPO/gnome/gsettings-snapshot.txt"
 fi
+
+# 换成 __HOME__ / __USER__@__HOST__ 占位符（仓库公开，且换机恢复要能自动匹配）
+"$REPO/tools/scrub-home.py"
 
 # 仓库是公开的：同步完立刻把凭据字段涂掉（hotspot.password 等）
 "$REPO/tools/sanitize.py"

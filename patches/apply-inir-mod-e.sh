@@ -4,6 +4,6 @@ set -euo pipefail
 f="$HOME/.config/niri/config.d/70-binds.kdl"
 [ -f "$f" ] || { echo "找不到 $f"; exit 1; }
 cp -n "$f" "$f.bak.$(date +%H%M%S)" 2>/dev/null || true
-sed -i 's|^\( *\)Super+E { spawn "nautilus"; }|\1Super+E { spawn "__HOME__/.local/bin/inir-files"; }|' "$f"
+sed -i 's|^\( *\)Super+E { spawn "nautilus"; }|\1Super+E { spawn "$HOME/.local/bin/inir-files"; }|' "$f"
 grep -n 'Super+E' "$f"
 niri validate -c "$HOME/.config/niri/config.kdl" 2>&1 | tail -1

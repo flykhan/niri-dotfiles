@@ -25,7 +25,7 @@ fi
 unset rc
 
 # opencode
-export PATH=__HOME__/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
 
 # Anthropic
 export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
@@ -76,8 +76,8 @@ bwenv() {
 
 # iNiR launcher PATH
 case ":$PATH:" in
-  *:"__HOME__/.local/bin":*) ;;
-  *) export PATH="__HOME__/.local/bin:$PATH" ;;
+  *:"$HOME/.local/bin":*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
 esac
 # end iNiR launcher PATH
 

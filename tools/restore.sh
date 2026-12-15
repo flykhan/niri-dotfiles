@@ -46,6 +46,19 @@ fi
 # 去重
 mapfile -t targets < <(printf '%s\n' "${targets[@]}" | awk '!seen[$0]++')
 
+# 把仓库里的占位符展开成当前机器/用户：__HOME__ / __USER__ / __HOST__
+expand_placeholders() {
+  local target="$1"
+  local user="${USER:-$(id -un)}"
+  local host="${HOSTNAME:-$(uname -n)}"; host="${host%%.*}"
+  local home="${HOME}"
+  # grep -l 直接管道进 while，避免命令替换把 NUL 分隔符吃掉
+  grep -rlZ -e '__HOME__' -e '__USER__' -e '__HOST__' "$target" 2>/dev/null \
+  | while IFS= read -r -d '' f; do
+      sed -i "s|__HOME__|$home|g; s|__USER__|$user|g; s|__HOST__|$host|g" "$f"
+    done
+}
+
 echo "▸ 将恢复 ${#targets[@]} 项："
 printf '    %s\n' "${targets[@]}"
 
@@ -68,6 +81,7 @@ for t in "${targets[@]}"; do
   else
     cp -a "$src" "$dst"
   fi
+  expand_placeholders "$dst"
   printf '  ✓ %s\n' "$t"
 done
 
