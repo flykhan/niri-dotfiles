@@ -16,6 +16,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET = os.path.join(REPO, "files")
+DOCS = os.path.join(REPO, "docs")
 
 HOME_RE = re.compile(r"/home/[A-Za-z0-9._-]+")
 USERHOST_RE = re.compile(r"\b[A-Za-z0-9._-]+@[A-Za-z0-9][A-Za-z0-9.-]*\b")
@@ -30,6 +31,15 @@ def is_text(path):
     with open(path, "rb") as fh:
         chunk = fh.read(4096)
     return b"\0" not in chunk
+
+
+def scrub_docs(text, user, hostname):
+    """docs/ 里的真实用户名/家目录换成 $HOME / $USER，作为文档更好读。"""
+    text = HOME_RE.sub("$HOME", text)
+    text = re.sub(r"\b" + re.escape(user) + r"\b", "$USER", text)
+    text = re.sub(r"\b" + re.escape(user) + r"@" + re.escape(hostname) + r"\b",
+                  "$USER@$HOSTNAME", text, flags=re.IGNORECASE)
+    return text
 
 
 def scrub(text, hostname):
@@ -52,6 +62,7 @@ def main():
         print(f"⚠ 没有 {TARGET}")
         return 0
     hostname = os.uname().nodename.split(".")[0]
+    user = os.environ.get("USER") or os.getlogin()
     for root, _dirs, names in os.walk(TARGET):
         for name in names:
             path = os.path.join(root, name)
@@ -68,8 +79,23 @@ def main():
                 if not check_only:
                     open(path, "w", encoding="utf-8").write(new)
 
+    if os.path.isdir(DOCS):
+        for name in sorted(os.listdir(DOCS)):
+            path = os.path.join(DOCS, name)
+            if not os.path.isfile(path) or not is_text(path):
+                continue
+            try:
+                text = open(path, encoding="utf-8").read()
+            except UnicodeDecodeError:
+                continue
+            new = scrub_docs(text, user, hostname)
+            if new != text:
+                changed.append(os.path.relpath(path, REPO))
+                if not check_only:
+                    open(path, "w", encoding="utf-8").write(new)
+
     if not changed:
-        print("✓ 镜像里没有需要替换的本机路径")
+        print("✓ 镜像与文档里都没有需要替换的本机路径")
         return 0
     for rel in changed:
         print(f"{'（check）' if check_only else ''}替换 {rel}")

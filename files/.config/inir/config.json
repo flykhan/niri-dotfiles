@@ -409,7 +409,7 @@
                 "c2": "#ff5fd2",
                 "c3": "#fff3b0",
                 "camera": false,
-                "cell": 5,
+                "cell": 4,
                 "charset": "signal",
                 "contrast": 115,
                 "curve": 0,
@@ -419,11 +419,11 @@
                 "enable": false,
                 "fidelity": 65,
                 "frameRate": 20,
-                "fringe": 30,
+                "fringe": 0,
                 "glitch": 0,
-                "glow": 60,
+                "glow": 40,
                 "glowSpread": 85,
-                "grain": 30,
+                "grain": 10,
                 "hue": 0,
                 "intro": "type",
                 "invert": false,
@@ -434,19 +434,19 @@
                 "outline": true,
                 "palette": "source",
                 "paper": false,
-                "pattern": "auto",
-                "pulse": true,
-                "rain": 65,
+                "pattern": "dash",
+                "pulse": false,
+                "rain": 0,
                 "rainbow": 0,
-                "sat": 150,
+                "sat": 115,
                 "scan": 0,
-                "shimmer": 30,
+                "shimmer": 0,
                 "smoothLoop": false,
                 "source": "wallpaper",
-                "speed": 50,
+                "speed": 100,
                 "strokes": 0,
                 "subject": "auto",
-                "sway": true,
+                "sway": false,
                 "turn": true,
                 "vignette": 35,
                 "word": ""
@@ -471,7 +471,7 @@
         "hideUpscaleNotification": false,
         "hideWhenFullscreen": true,
         "multiMonitor": {
-            "enable": false
+            "enable": true
         },
         "pan": {
             "x": 0,
@@ -510,8 +510,15 @@
             "type": "random"
         },
         "videoPause": "covered",
-        "wallpaperPath": "__HOME__/Pictures/Wallpapers/motionbgs-mountain-horizon-1080p.mp4",
-        "wallpapersByMonitor": [],
+        "wallpaperPath": "__HOME__/Pictures/Wallpapers/motionbgs-rainy-day-study-4k.mp4",
+        "wallpapersByMonitor": [
+            {
+                "monitor": "eDP-1",
+                "path": "__HOME__/Pictures/Wallpapers/desktophut-jdm-supra-in-the-rain-live-wallpaper-96ks.mp4",
+                "workspaceFirst": 1,
+                "workspaceLast": 3
+            }
+        ],
         "widgets": {
             "adaptColorsToWallpaperPosition": true,
             "battery": {
@@ -3159,7 +3166,15 @@
                 "wallhaven",
                 "live",
                 "konachan",
-                "yandere"
+                "yandere",
+                "moewalls",
+                "lw4f",
+                "commons",
+                "safebooru",
+                "danbooru",
+                "desktophut",
+                "sakuga",
+                "commonsvideo"
             ],
             "suggestive": true,
             "topRange": "1w"

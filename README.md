@@ -142,6 +142,14 @@ nmcli connection modify Hotspot 802-11-wireless-security.psk '<同一个新密�
 # 2) 天气城市：iNiR 设置里重新选一次（仓库里是空串，会走定位）
 ```
 
+## 防泄漏闸门
+
+```bash
+./tools/install-hooks.sh    # 一次性：把 tools/hooks/pre-commit 链接进 .git/hooks
+```
+
+装好后每次 `git commit` 都会检查：`sanitize.py --check`（凭据字段）、`scrub-home.py --check`（本机路径）、以及暂存内容里的 `/home/<你>` 和 `"password": "非空"`。命中就中止提交（确实要提交用 `--no-verify`）。
+
 ## 时间线
 
 - 2026-12-05 从 GNOME 迁到 niri（当时用 waybar/mako，后来换成 Clavis 壳）

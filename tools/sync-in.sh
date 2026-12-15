@@ -47,7 +47,8 @@ done
 
 # 文档：把工作区的交接文档与升级速查表一起纳入版本控制
 mkdir -p "$REPO/docs"
-for pair in "$HOME_DIR/Projects/dsh_default_workspace/niri-inir-README.md:handover.md" \
+# 交接文档的"线上正本"是 ~/.config/inir/README-本地改动.md（工作区那份早已不存在，别再指向它）
+for pair in "$HOME_DIR/.config/inir/README-本地改动.md:handover.md" \
             "$HOME_DIR/backups/UPGRADE-44-to-45.md:UPGRADE-44-to-45.md"; do
   src="${pair%%:*}"; dst="${pair##*:}"
   [ -f "$src" ] && cp -a "$src" "$REPO/docs/$dst"

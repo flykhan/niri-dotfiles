@@ -189,7 +189,7 @@ inir logs                                      # 起不来时先看日志
 - 结论：**卸掉 GNOME 不影响它**。Nautilus 只是"想用 GNOME 原生文件管理器"时才需要（现在 `nautilus` 还装着，默认文件管理器仍是 Nautilus，iNiR Files 没去抢）。
 ## 12. 配置已经进 git（2026-12-06 起）
 
-- 仓库：**https://github.com/flykhan/niri-dotfiles**（**Private**，不要改成 public，`config.json` 里有热点密码）
+- 仓库：**https://github.com/flykhan/niri-dotfiles**（**PUBLIC**）。已公开前脱敏：`hotspot.password`、`weather.city` 清空，家目录路径换成 `__HOME__` 占位符（`tools/scrub-home.py` 写入、`restore.sh` 恢复时展开），全历史也用 `git filter-repo` 重写过；旧的私有库已删除。
 - 本地路径：`~/Projects/dotfiles-niri`
 - 结构：`files/` = `$HOME` 镜像；`gnome/` = 应用抽屉 dconf 导出；`docs/` = 本文档 + 升级速查；`tools/` = 存档/恢复脚本
 
