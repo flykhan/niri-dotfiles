@@ -269,7 +269,8 @@
             "firefox",
             "kitty",
             "dsh-desktop",
-            "md.obsidian.Obsidian"
+            "md.obsidian.Obsidian",
+            "dev.bilisail.bilisail"
         ],
         "taskManager": "missioncenter",
         "terminal": "kitty",
@@ -486,8 +487,8 @@
             "enable": true,
             "type": "random"
         },
-        "videoPause": "fullscreen",
-        "wallpaperPath": "__HOME__/Pictures/Wallpapers/bing/bing-20261212.jpg",
+        "videoPause": "covered",
+        "wallpaperPath": "__HOME__/Pictures/Wallpapers/motionbgs-mountain-horizon-1080p.mp4",
         "wallpapersByMonitor": [
         ],
         "widgets": {
@@ -632,8 +633,8 @@
                 "useBlur": false,
                 "widgetOpacity": 100,
                 "widgetScale": 100,
-                "x": 100,
-                "y": 100
+                "x": 28,
+                "y": 28
             },
             "controls": {
                 "backgroundOpacity": 0.16,
@@ -1440,8 +1441,8 @@
                             "widgets": {
                                 "stack:smxatibub": {
                                     "placementStrategy": "free",
-                                    "x": 1156,
-                                    "y": 44
+                                    "x": 1135,
+                                    "y": 47
                                 },
                                 "systemMonitor": {
                                     "x": 1140,
@@ -1593,8 +1594,8 @@
                 "useBlur": false,
                 "widgetOpacity": 100,
                 "widgetScale": 100,
-                "x": 50,
-                "y": 400
+                "x": 28,
+                "y": 28
             },
             "timers": {
                 "backgroundOpacity": 0,
@@ -1819,8 +1820,8 @@
                 "useBlur": false,
                 "widgetOpacity": 100,
                 "widgetScale": 100,
-                "x": 100,
-                "y": 200
+                "x": 28,
+                "y": 28
             },
             "worldClock": {
                 "backgroundOpacity": 0.16,
@@ -2385,9 +2386,9 @@
         },
         "bar": {
             "activities": {
-                "call": true,
-                "camera": true,
-                "media": true,
+                "call": false,
+                "camera": false,
+                "media": false,
                 "micGlow": false,
                 "order": [
                     "record",
@@ -2397,9 +2398,9 @@
                     "call",
                     "media"
                 ],
-                "record": true,
-                "task": true,
-                "timer": true
+                "record": false,
+                "task": false,
+                "timer": false
             },
             "autoHide": false,
             "auxiliary": "tray",
@@ -3075,6 +3076,9 @@
                 "alignment": "center",
                 "enable": true,
                 "expanded": [
+                    "weather",
+                    "calendar",
+                    "notifications"
                 ],
                 "height": 88,
                 "hoverReveal": false,
@@ -3117,14 +3121,14 @@
             "labels": true
         },
         "wallpaper": {
-            "layout": "reel",
+            "layout": "browser",
             "livePreview": true,
             "liveQuality": "best",
             "motion": true,
             "onlineSort": "top",
             "picker": "iris",
             "ratio": "screen",
-            "sort": "newest",
+            "sort": "oldest",
             "sources": [
                 "wallhaven",
                 "live",
@@ -4985,11 +4989,11 @@
     },
     "shellUpdates": {
         "checkIntervalMinutes": 360,
-        "dismissedAt": 0,
-        "dismissedCommit": "",
+        "dismissedAt": 1797237138702,
+        "dismissedCommit": "0493dc9",
         "enabled": true,
-        "lastNotifiedAt": 1797172136071,
-        "lastNotifiedCommit": "54e9b20",
+        "lastNotifiedAt": 1797236938815,
+        "lastNotifiedCommit": "0493dc9",
         "lastNotifiedHub": "ii@2.36.31 iris@2.33.170 nihil@4.9.5 waffle@2.34.46",
         "lastNotifiedHubAt": 1796569476772,
         "openTerminalOnUpdate": true,

@@ -21,6 +21,8 @@ PATHS=(
   .config/systemd/user/bing-wallpaper.service
   .config/systemd/user/bing-wallpaper.timer
   .local/bin/bing-wallpaper.sh
+  .local/bin/bing-wallpaper-daily.sh
+  .local/share/applications/bing-daily-toggle.desktop
   .local/share/applications/dsh-desktop.desktop
   .local/share/applications/google-chrome.desktop
   .local/share/applications/inir-files.desktop

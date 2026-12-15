@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=必应壁纸：切换每日自动
+Name[en]=Bing Wallpaper: Toggle Daily
+Comment=一键开/关「每天自动换必应壁纸」
+Exec=__HOME__/.local/bin/bing-wallpaper-daily.sh toggle --notify
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=wallpaper;bing;壁纸;必应;

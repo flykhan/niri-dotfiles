@@ -48,7 +48,7 @@ IPC：`inir ipc <target> <function>`，常用 target：`bar`、`settings`、`ove
 
 另外全局：`gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'`。
 
-## 4. 必应每日壁纸（自动换）
+## 4. 必应壁纸（默认已关掉每日自动）
 
 - 脚本：`~/.local/bin/bing-wallpaper.sh`
   - 数据源 `https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN`
@@ -56,7 +56,18 @@ IPC：`inir ipc <target> <function>`，常用 target：`bar`、`settings`、`ove
   - 只保留最近 14 张（`BING_WALLPAPER_KEEP`）
   - 应用方式：`~/.config/quickshell/inir/scripts/colors/switchwall.sh --image <图> --mode dark`（换壁纸 + 重算配色 + 写 config）
   - 日志：`~/.local/state/bing-wallpaper.log`；`--no-apply` 只下载不换；`--idx N` 取 N 天前
-- 定时：`bing-wallpaper.timer`（每日 **07:01** + 登录后延迟一次）
+- 开关：`~/.local/bin/bing-wallpaper-daily.sh`（**当前状态：关**）
+  ```bash
+  bing-wallpaper-daily.sh status        # 看开/关
+  bing-wallpaper-daily.sh on            # 打开每日自动
+  bing-wallpaper-daily.sh off           # 关掉每日自动（默认就是这个）
+  bing-wallpaper-daily.sh toggle        # 一键切换
+  bing-wallpaper-daily.sh now           # 立刻换一张，不改开关
+  bing-wallpaper-daily.sh at 08:30      # 改成每天 08:30 并打开
+  ```
+  - 启动器里也有入口：`必应壁纸：切换每日自动`（`~/.local/share/applications/bing-daily-toggle.desktop`，点一下切一次并弹通知）
+  - 2026-12-14 按要求取消每日自动。定时器已 `disable`，壁纸停在 `bing-20261213.jpg` 不再变。
+- 定时器本体：`bing-wallpaper.timer`（`OnCalendar=*-*-* 07:00` + `OnStartupSec=2min`），只在开关为「开」时才生效
   ```bash
   systemctl --user list-timers bing-wallpaper.timer
   systemctl --user start bing-wallpaper.service   # 立刻手动跑一次
