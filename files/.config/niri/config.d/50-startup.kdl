@@ -17,6 +17,14 @@
 spawn-at-startup "bash" "-c" "wl-paste --no-newline --type text --watch ~/.config/quickshell/inir/scripts/lib/accel-run clipboard-store &"
 spawn-at-startup "bash" "-c" "wl-paste --type image --watch inir __clipboard-image-store &"
 
+// Clipboard persistence: niri has no clipboard manager, and Wayland's clipboard is
+// owned by whichever client last offered it — quit that app and wl-paste answers
+// "Nothing is copied", so Ctrl+V in any terminal does nothing. cliphist above keeps
+// *history* but cannot restore the *live* selection. wl-clip-persist re-offers the
+// selection from its own long-lived process, so it survives the source app dying.
+// Built from source: cargo install --git https://github.com/Linus789/wl-clip-persist --root ~/.local
+spawn-at-startup "__HOME__/.local/bin/wl-clip-persist" "--clipboard" "regular"
+
 // Polkit: the iNiR shell is the authentication agent (its dialogs follow the
 // family you use). Spawning another agent here would take its place.
 

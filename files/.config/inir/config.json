@@ -238,17 +238,17 @@
                 "termFgBoost": 0.35
             },
             "terminals": {
-                "alacritty": true,
-                "btop": true,
+                "alacritty": false,
+                "btop": false,
                 "foot": true,
-                "ghostty": true,
-                "kitty": true,
-                "konsole": true,
-                "lazygit": true,
+                "ghostty": false,
+                "kitty": false,
+                "konsole": false,
+                "lazygit": false,
                 "omp": true,
                 "starship": true,
                 "wezterm": true,
-                "yazi": true
+                "yazi": false
             },
             "useBackdropForColors": false,
             "vscodeEditors": {
@@ -495,7 +495,7 @@
             "workspaceZoom": 1,
             "zoom": 1
         },
-        "pauseAnimationOnBattery": true,
+        "pauseAnimationOnBattery": false,
         "thumbnailPath": "",
         "transition": {
             "bezier": [
@@ -515,9 +515,9 @@
         "wallpapersByMonitor": [
             {
                 "monitor": "eDP-1",
-                "path": "__HOME__/Pictures/Wallpapers/desktophut-jdm-supra-in-the-rain-live-wallpaper-96ks.mp4",
+                "path": "__HOME__/Pictures/Wallpapers/motionbgs-mountain-horizon-4k.mp4",
                 "workspaceFirst": 1,
-                "workspaceLast": 3
+                "workspaceLast": 4
             }
         ],
         "widgets": {
@@ -3161,7 +3161,7 @@
             "motion": true,
             "onlineSort": "top",
             "picker": "iris",
-            "ratio": "screen",
+            "ratio": "any",
             "sort": "oldest",
             "sources": [
                 "wallhaven",
@@ -4796,7 +4796,7 @@
     },
     "osk": {
         "keepOnTop": false,
-        "layout": "English (US)",
+        "layout": "Chinese",
         "pinnedOnStartup": false
     },
     "overlay": {

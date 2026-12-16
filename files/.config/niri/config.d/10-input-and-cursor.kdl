@@ -19,7 +19,7 @@ input {
             //
             // If this section is empty, Niri reads xkb settings from
             // org.freedesktop.locale1 (controlled via `localectl`).
-            layout "us"
+            layout "cn"
         }
 
         // Enable numlock at login. Remove to leave it off.
