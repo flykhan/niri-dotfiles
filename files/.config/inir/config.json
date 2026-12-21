@@ -511,11 +511,11 @@
             "type": "random"
         },
         "videoPause": "covered",
-        "wallpaperPath": "__HOME__/Downloads/zh-cn-2026-12-17-第一只见川桥梁，福岛县，日本 (© iStockGetty Images Plus).jpg",
+        "wallpaperPath": "__HOME__/Downloads/en-us-2026-12-21-Aurora borealis over Hamnøy in Norway (© Piotr Krz.jpg",
         "wallpapersByMonitor": [
             {
                 "monitor": "eDP-1",
-                "path": "__HOME__/Downloads/zh-cn-2026-12-17-第一只见川桥梁，福岛县，日本 (© iStockGetty Images Plus).jpg",
+                "path": "__HOME__/Downloads/en-us-2026-12-21-Aurora borealis over Hamnøy in Norway (© Piotr Krz.jpg",
                 "workspaceFirst": 1,
                 "workspaceLast": 4
             }
@@ -1487,6 +1487,15 @@
                                 }
                             },
                             "widgets": {
+                                "clock": {
+                                    "x": 1140,
+                                    "y": 28
+                                },
+                                "dayProgress": {
+                                    "placementStrategy": "free",
+                                    "x": 80,
+                                    "y": 260
+                                },
                                 "stack:smxatibub": {
                                     "placementStrategy": "free",
                                     "x": 1135,
@@ -1495,12 +1504,81 @@
                                 "systemMonitor": {
                                     "x": 1140,
                                     "y": 660
+                                },
+                                "weather": {
+                                    "placementStrategy": "free",
+                                    "x": 28,
+                                    "y": 28
                                 }
                             },
                             "width": 1536
                         }
                     },
                     "output": "HDMI-A-1",
+                    "widgets": {}
+                },
+                {
+                    "familyLayouts": {
+                        "iris": {
+                            "arranged": true,
+                            "height": 1080,
+                            "layoutVersion": 1,
+                            "widgets": {
+                                "clock": {
+                                    "x": 1524,
+                                    "y": 28
+                                },
+                                "dayProgress": {
+                                    "placementStrategy": "free",
+                                    "x": 80,
+                                    "y": 260
+                                },
+                                "systemMonitor": {
+                                    "x": 1524,
+                                    "y": 876
+                                },
+                                "weather": {
+                                    "placementStrategy": "free",
+                                    "x": 28,
+                                    "y": 28
+                                }
+                            },
+                            "width": 1920
+                        }
+                    },
+                    "output": "DP-5",
+                    "widgets": {}
+                },
+                {
+                    "familyLayouts": {
+                        "iris": {
+                            "arranged": true,
+                            "height": 1080,
+                            "layoutVersion": 1,
+                            "widgets": {
+                                "clock": {
+                                    "x": 1524,
+                                    "y": 28
+                                },
+                                "dayProgress": {
+                                    "placementStrategy": "free",
+                                    "x": 80,
+                                    "y": 260
+                                },
+                                "systemMonitor": {
+                                    "x": 1524,
+                                    "y": 876
+                                },
+                                "weather": {
+                                    "placementStrategy": "free",
+                                    "x": 28,
+                                    "y": 28
+                                }
+                            },
+                            "width": 1920
+                        }
+                    },
+                    "output": "DP-6",
                     "widgets": {}
                 }
             ],
@@ -3283,7 +3361,7 @@
             "sourceLanguage": "auto",
             "targetLanguage": "auto"
         },
-        "ui": "auto"
+        "ui": "zh_CN"
     },
     "light": {
         "antiFlashbang": {
@@ -4884,7 +4962,7 @@
         "weeb": 0
     },
     "powerProfiles": {
-        "preferredProfile": "balanced",
+        "preferredProfile": "performance",
         "restoreOnStart": true
     },
     "regionSelector": {
@@ -5029,8 +5107,8 @@
         "dismissedAt": 1797237138702,
         "dismissedCommit": "0493dc9",
         "enabled": true,
-        "lastNotifiedAt": 1797236938815,
-        "lastNotifiedCommit": "0493dc9",
+        "lastNotifiedAt": 1797819751302,
+        "lastNotifiedCommit": "f8484cad",
         "lastNotifiedHub": "ii@2.36.31 iris@2.33.170 nihil@4.9.5 waffle@2.34.46",
         "lastNotifiedHubAt": 1796569476772,
         "openTerminalOnUpdate": true,
