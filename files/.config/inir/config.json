@@ -511,11 +511,11 @@
             "type": "random"
         },
         "videoPause": "covered",
-        "wallpaperPath": "__HOME__/Pictures/Wallpapers/motionbgs-rainy-day-study-4k.mp4",
+        "wallpaperPath": "__HOME__/Downloads/zh-cn-2026-12-17-第一只见川桥梁，福岛县，日本 (© iStockGetty Images Plus).jpg",
         "wallpapersByMonitor": [
             {
                 "monitor": "eDP-1",
-                "path": "__HOME__/Pictures/Wallpapers/motionbgs-mountain-horizon-4k.mp4",
+                "path": "__HOME__/Downloads/zh-cn-2026-12-17-第一只见川桥梁，福岛县，日本 (© iStockGetty Images Plus).jpg",
                 "workspaceFirst": 1,
                 "workspaceLast": 4
             }
