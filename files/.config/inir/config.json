@@ -83,7 +83,7 @@
         },
         "colorInvert": false,
         "customTheme": {
-            "darkmode": false,
+            "darkmode": true,
             "m3background": "#282828",
             "m3error": "#fb4934",
             "m3errorContainer": "#cc241d",
@@ -238,17 +238,17 @@
                 "termFgBoost": 0.35
             },
             "terminals": {
-                "alacritty": false,
-                "btop": false,
+                "alacritty": true,
+                "btop": true,
                 "foot": true,
-                "ghostty": false,
-                "kitty": false,
-                "konsole": false,
-                "lazygit": false,
+                "ghostty": true,
+                "kitty": true,
+                "konsole": true,
+                "lazygit": true,
                 "omp": true,
                 "starship": true,
                 "wezterm": true,
-                "yazi": false
+                "yazi": true
             },
             "useBackdropForColors": false,
             "vscodeEditors": {
@@ -511,11 +511,11 @@
             "type": "random"
         },
         "videoPause": "covered",
-        "wallpaperPath": "__HOME__/Downloads/en-us-2026-12-21-Aurora borealis over Hamnøy in Norway (© Piotr Krz.jpg",
+        "wallpaperPath": "__HOME__/Downloads/en-us-2026-12-22-The Seventeen-Arch Bridge over Kunming Lake in Bei.jpg",
         "wallpapersByMonitor": [
             {
                 "monitor": "eDP-1",
-                "path": "__HOME__/Downloads/en-us-2026-12-21-Aurora borealis over Hamnøy in Norway (© Piotr Krz.jpg",
+                "path": "__HOME__/Downloads/en-us-2026-12-22-The Seventeen-Arch Bridge over Kunming Lake in Bei.jpg",
                 "workspaceFirst": 1,
                 "workspaceLast": 4
             }
@@ -2163,6 +2163,7 @@
             "screenOffTimeout": 120,
             "suspendTimeout": 600
         },
+        "restMedia": true,
         "restTimeout": 120,
         "screenOffTimeout": 300,
         "suspendTimeout": 3600
@@ -3098,7 +3099,7 @@
         "notifications": {
             "duration": 4000,
             "fullscreen": true,
-            "position": "island",
+            "position": "bottomLeft",
             "width": 380
         },
         "orbit": {
@@ -4708,7 +4709,6 @@
         "screenList": [],
         "silent": false,
         "silentApps": [],
-        "timeout": 3000,
         "timeoutCritical": 0,
         "timeoutLow": 5000,
         "timeoutNormal": 7000,
@@ -4962,7 +4962,7 @@
         "weeb": 0
     },
     "powerProfiles": {
-        "preferredProfile": "performance",
+        "preferredProfile": "balanced",
         "restoreOnStart": true
     },
     "regionSelector": {
@@ -5107,8 +5107,8 @@
         "dismissedAt": 1797237138702,
         "dismissedCommit": "0493dc9",
         "enabled": true,
-        "lastNotifiedAt": 1797819751302,
-        "lastNotifiedCommit": "f8484cad",
+        "lastNotifiedAt": 1797907312098,
+        "lastNotifiedCommit": "519af990",
         "lastNotifiedHub": "ii@2.36.31 iris@2.33.170 nihil@4.9.5 waffle@2.34.46",
         "lastNotifiedHubAt": 1796569476772,
         "openTerminalOnUpdate": true,

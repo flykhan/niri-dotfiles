@@ -30,6 +30,20 @@ spawn-at-startup "__HOME__/.local/bin/wl-clip-persist" "--clipboard" "regular"
 
 // ── iNiR shell ──────────────────────────────────────────────────────────────
 
+
+
+// ── KDE Connect ─────────────────────────────────────────────────────────────
+// 手机 ↔ 电脑互联：通知同步、剪贴板、文件互传、媒体控制、虚拟触控板/键盘、
+// 短信/来电通知、查找手机。局域网发现靠 UDP/TCP 1716（firewalld 的
+// FedoraWorkstation 区已放行 1025-65535，无需再加规则）。
+//
+// kdeconnectd 本可走 D-Bus 激活（/usr/share/dbus-1/services/org.kde.kdeconnect.service），
+// 但显式常驻才能让局域网广播发现一直在线；重复启动会因 D-Bus 名被占用而自行退出。
+// kdeconnect-indicator 提供状态通知栏图标，iNiR shell 已持有
+// org.kde.StatusNotifierWatcher，所以不需要 waybar 的 tray 模块。
+spawn-at-startup "kdeconnectd"
+spawn-at-startup "kdeconnect-indicator"
+
 // iNiR is managed by the user systemd service (inir.service).
 // Do not add a compositor startup entry here or you'll get two shells.
 
