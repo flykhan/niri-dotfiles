@@ -6,10 +6,10 @@ iNiR 的 `inir update` 会覆盖 `~/.config/quickshell/inir/translations/`、
 
 | 脚本 | 作用 | 目标文件 |
 | --- | --- | --- |
-| `apply-inir-zh.sh` | iNiR 中文翻译修正（共 499 条，按字典分文件）| shell `translations/zh_CN.json` + 4 个 `plugins/*/translations/zh_CN.json`（插件优先级更高，必须一起打）|
+| `apply-inir-zh.sh` | iNiR 中文翻译修正（共 664 条，按字典分文件）| shell `translations/zh_CN.json` + 4 个 `plugins/*/translations/zh_CN.json`（插件优先级更高，必须一起打）|
 | `apply-inir-lock-fingerprint.sh` | 锁屏指纹探测重试（开机时 fprintd 未就绪导致指纹按钮整场消失）| `~/.config/quickshell/inir/modules/shared/lock/LockContext.qml` |
 | `apply-inir-mod-e.sh` | 把 Mod+E 从 nautilus 改成 iNiR Files | `~/.config/niri/config.d/70-binds.kdl`（改完自动 `niri validate`）|
-| `apply-inir-files-zh.sh` | 给 iNiR Files 补中文（644 条，上游只有西班牙语）| `~/.local/share/inir/files/current/share/inir-files/i18n/zh_CN.json` + `I18n.qml` 白名单 |
+| ~~`apply-inir-files-zh.sh`~~ | **已停用**：上游 0.2.7 起自带中文且更准，重跑会覆盖回去。仅留档 | ~~`i18n/zh_CN.json`~~ |
 
 打完后 `inir restart` 生效。所有补丁都是幂等的，重复跑只会补差异。
 
@@ -19,14 +19,16 @@ iNiR 的 `inir update` 会覆盖 `~/.config/quickshell/inir/translations/`、
 现在按字典分开：
 
 ```
-zh/shell.json    → ~/.config/quickshell/inir/translations/zh_CN.json      268 条
-zh/ii.json       → plugins/ii/translations/zh_CN.json      (Material)    150 条
-zh/iris.json     → plugins/iris/translations/zh_CN.json    (iRiS)         23 条
-zh/waffle.json   → plugins/waffle/translations/zh_CN.json  (Waffle)       52 条
-zh/nihil.json    → plugins/nihil/translations/zh_CN.json   (NiHiL)         5 条
+zh/shell.json    → ~/.config/quickshell/inir/translations/zh_CN.json      321 条
+zh/ii.json       → plugins/ii/translations/zh_CN.json      (Material)    221 条
+zh/iris.json     → plugins/iris/translations/zh_CN.json    (iRiS)         43 条
+zh/waffle.json   → plugins/waffle/translations/zh_CN.json  (Waffle)       73 条
+zh/nihil.json    → plugins/nihil/translations/zh_CN.json   (NiHiL)         6 条
 ```
 
 `inir-zh_CN.fixes.json`（旧的 147 条）已并入 `zh/shell.json`，仅作存档。
+2026-12-22：`zh/shell.json` 归一化了 50 条转义键（`\\n` → 真换行），并修正 15 条译错；
+插件补丁修正 18 条；`inir-files-zh_CN.json` 修正 5 条但脚本已停用。
 `zh/shell.json` 里那 147 条是**用户自己的决定**，以后加新修正时不要覆盖它们。
 
 ## 翻译审校约定
