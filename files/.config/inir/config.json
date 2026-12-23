@@ -2163,7 +2163,6 @@
             "screenOffTimeout": 120,
             "suspendTimeout": 600
         },
-        "restMedia": true,
         "restTimeout": 120,
         "screenOffTimeout": 300,
         "suspendTimeout": 3600
@@ -5107,8 +5106,8 @@
         "dismissedAt": 1797237138702,
         "dismissedCommit": "0493dc9",
         "enabled": true,
-        "lastNotifiedAt": 1797907312098,
-        "lastNotifiedCommit": "519af990",
+        "lastNotifiedAt": 1798031548605,
+        "lastNotifiedCommit": "a2d35321",
         "lastNotifiedHub": "ii@2.36.31 iris@2.33.170 nihil@4.9.5 waffle@2.34.46",
         "lastNotifiedHubAt": 1796569476772,
         "openTerminalOnUpdate": true,
