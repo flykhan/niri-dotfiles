@@ -9,7 +9,7 @@ iNiR 的 `inir update` 会覆盖 `~/.config/quickshell/inir/translations/`、
 | `apply-inir-zh.sh` | iNiR 中文翻译修正（翻译共 6 条，全在 ii 字典）| shell `translations/zh_CN.json` + 4 个 `plugins/*/translations/zh_CN.json`（插件优先级更高，必须一起打）|
 | `apply-inir-lock-fingerprint.sh` | 锁屏指纹探测重试（开机时 fprintd 未就绪导致指纹按钮整场消失）| `~/.config/quickshell/inir/modules/shared/lock/LockContext.qml` |
 | `apply-inir-lock-pam-password.sh` | 锁屏"密码"框走纯密码 PAM 服务，不被 with-fingerprint 截胡 | `~/.config/quickshell/inir/modules/shared/lock/LockContext.qml` + `/etc/pam.d/inir-lock` |
-| `apply-inir-lock-resume-fingerprint.sh` | 唤醒后重新探测指纹：锁屏期间一次瞬时 PAM 失败不再让指纹入口整场消失 | `~/.config/quickshell/inir/modules/shared/lock/Lock.qml` |
+| `apply-inir-lock-resume-fingerprint.sh` | 指纹 30 秒超时不再永久禁用；唤醒后重新探测指纹 | `~/.config/quickshell/inir/modules/shared/lock/LockContext.qml` + `Lock.qml` |
 | `apply-inir-mod-e.sh` | 把 Mod+E 从 nautilus 改成 iNiR Files | `~/.config/niri/config.d/70-binds.kdl`（改完自动 `niri validate`）|
 | ~~`apply-inir-files-zh.sh`~~ | **已停用**：上游 0.2.7 起自带中文且更准，重跑会覆盖回去。仅留档 | ~~`i18n/zh_CN.json`~~ |
 
@@ -18,11 +18,20 @@ iNiR 的 `inir update` 会覆盖 `~/.config/quickshell/inir/translations/`、
 统计（2026-12-24）：**翻译补丁 6 条** + **QML 补丁 3 条**（`LockContext.qml` 2 条、
 `Lock.qml` 1 条）+ 键位补丁 1 条。
 
-`apply-inir-lock-resume-fingerprint.sh` 的来由：`LockContext.qml` 把一次瞬时的
-`PAM_PERM_DENIED` 当永久错误（`fingerprintUnavailable = true`），而只有
-`startFingerprintSession()` 会复位它；swayidle 唤醒走的 `focus()` 只调 `reset()`。
-于是锁屏期间抖一下，指纹按钮整场不再出现，睡眠唤醒也不回来。该脚本在 `focus()`
-里加了 `fingerprintUnavailable` 判断，唤醒时先重新探测再 `reset()`。
+`apply-inir-lock-resume-fingerprint.sh` 的来由（2026-12-24 复现确认）：
+`/etc/pam.d/inir-fprintd` 的 `pam_fprintd.so` 没传 `timeout=`，默认 30 秒。
+锁屏后 30 秒内没按传感器，`pam_authenticate()` 就返回 6 = `PAM_PERM_DENIED`
+（实测 helper 打印 "Verification timed out" 后整 30 秒返回）。qs-rs 把它映射成
+`PamResult.Error(2)`，`LockContext.qml` 的 `fingerPam.onCompleted` 直接把 Error
+当永久失败 → `disableFingerprint()` 置 `fingerprintUnavailable = true`。只有
+`startFingerprintSession()` 会复位它，而它只在 `screenLocked` false→true 边沿
+调用；锁屏横跨整段睡眠，边沿从未出现 → 指纹整场消失，唤醒也不回来。
+
+该脚本改两处：
+1. `LockContext.qml`：`PamResult.Error` 不再立即永久禁用，改为计入
+   `fingerprintFailures`（6 次才禁用），30 秒超时变成可重试。
+2. `Lock.qml`：`focus()`（after-resume）里如果 `fingerprintUnavailable` 为真，
+   先 `startFingerprintSession()` 重新探测，再走原来的 `reset()`。
 
 ## 中文补丁的分文件结构（2026-12-15 起）
 
