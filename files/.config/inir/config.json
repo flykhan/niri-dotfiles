@@ -214,7 +214,7 @@
             "enableFirefox": true,
             "enableLimusic": false,
             "enableNeovim": false,
-            "enableOpenCode": false,
+            "enableOpenCode": true,
             "enablePearDesktop": true,
             "enableQtApps": true,
             "enableSpicetify": true,
@@ -1202,6 +1202,28 @@
                 "x": 80,
                 "y": 80
             },
+            "nowCards": {
+                "backdrop": "cover",
+                "colorMode": "auto",
+                "dim": 0,
+                "enable": false,
+                "followPlaying": true,
+                "hideEmpty": false,
+                "locked": false,
+                "placementStrategy": "free",
+                "rounding": 26,
+                "showBackground": false,
+                "showDots": true,
+                "showGlow": true,
+                "showProgress": true,
+                "showRail": true,
+                "sideCards": true,
+                "tilt": 46,
+                "widgetOpacity": 100,
+                "widgetScale": 100,
+                "x": 560,
+                "y": 300
+            },
             "outputOverrides": [
                 {
                     "familyLayouts": {
@@ -1618,6 +1640,24 @@
                 "pauseOnGameMode": true,
                 "pauseWhenWindowsPresent": false,
                 "showPausedEffect": false
+            },
+            "recentCards": {
+                "colorMode": "auto",
+                "dim": 0,
+                "downloadsFolder": "",
+                "enable": false,
+                "hideEmpty": false,
+                "locked": false,
+                "placementStrategy": "free",
+                "rounding": 26,
+                "shotsFolder": "",
+                "show": "all",
+                "showBackground": false,
+                "sideCards": true,
+                "widgetOpacity": 100,
+                "widgetScale": 100,
+                "x": 960,
+                "y": 300
             },
             "screenList": [],
             "screenTime": {
@@ -2163,6 +2203,7 @@
             "screenOffTimeout": 120,
             "suspendTimeout": 600
         },
+        "restMedia": true,
         "restTimeout": 120,
         "screenOffTimeout": 300,
         "suspendTimeout": 3600
@@ -2494,10 +2535,10 @@
         },
         "bar": {
             "activities": {
-                "call": false,
-                "camera": false,
-                "media": false,
-                "micGlow": false,
+                "call": true,
+                "camera": true,
+                "media": true,
+                "micGlow": true,
                 "order": [
                     "record",
                     "timer",
@@ -2506,9 +2547,9 @@
                     "call",
                     "media"
                 ],
-                "record": false,
-                "task": false,
-                "timer": false
+                "record": true,
+                "task": true,
+                "timer": true
             },
             "autoHide": false,
             "auxiliary": "tray",
@@ -2635,7 +2676,8 @@
                 }
             },
             "fullCenter": [
-                "island"
+                "island",
+                "media"
             ],
             "fullEnd": [
                 "tray",
@@ -4961,7 +5003,7 @@
         "weeb": 0
     },
     "powerProfiles": {
-        "preferredProfile": "balanced",
+        "preferredProfile": "performance",
         "restoreOnStart": true
     },
     "regionSelector": {
